@@ -70,8 +70,8 @@ jobs:
       - name: Install feeds
         run: |
           cd openwrt
+          rm -rf feeds/packages/admin/bottom feeds/packages/lang/python/pymysql feeds/packages/lang/python/python-bcrypt feeds/packages/lang/python/python-cryptography feeds/packages/lang/python/python-maturin feeds/packages/lang/python/python-orjson feeds/packages/lang/python/python-rpds-py feeds/packages/lang/python/python-setuptools-rust feeds/packages/net/dufs feeds/packages/net/pdns-recursor feeds/packages/utils/fish
           ./scripts/feeds install -a
-
       - name: Load custom configuration
         run: |
           [ -e "$CONFIG_FILE" ] && cp "$CONFIG_FILE" openwrt/.config
