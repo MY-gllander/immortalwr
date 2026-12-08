@@ -3,6 +3,7 @@ set -e
 rm -rf files
 rm -rf feeds/packages/devel/gn
 rm -rf feeds/passwall_packages/naiveproxy
+rm -rf feeds/packages/libs/libcronet
 # 清理 feeds 中缺少 Rust 环境会报错的无关软件包
 rm -rf feeds/packages/admin/bottom \
        feeds/packages/lang/python/pymysql \
