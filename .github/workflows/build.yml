@@ -78,6 +78,7 @@ jobs:
           chmod +x "$DIY_P2_SH"
           cd openwrt
           "$GITHUB_WORKSPACE/$DIY_P2_SH"
+          ./scripts/feeds install -a -f
 
       - name: Defconfig and verify packages
         run: |
