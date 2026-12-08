@@ -4,6 +4,7 @@ rm -rf files
 rm -rf feeds/packages/devel/gn
 rm -rf feeds/passwall_packages/naiveproxy
 rm -rf feeds/packages/libs/libcronet
+rm -rf feeds/packages/net/sing-box feeds/packages/net/xray-core feeds/packages/net/hysteria
 # 清理 feeds 中缺少 Rust 环境会报错的无关软件包
 rm -rf feeds/packages/admin/bottom \
        feeds/packages/lang/python/pymysql \
