@@ -15,6 +15,13 @@ rm -rf feeds/packages/admin/bottom \
        feeds/packages/net/pdns-recursor \
        feeds/packages/utils/fish
 
+# 解除 iStore 在新版固件下对旧版 opkg 的硬性依赖限制
+ISTORE_MK="feeds/istore/luci/luci-app-store/Makefile"
+if [ -f "$ISTORE_MK" ]; then
+    sed -i 's/+opkg//g' "$ISTORE_MK"
+    sed -i 's/+luci-lib-ipkg//g' "$ISTORE_MK"
+fi
+
 # 设置默认中文语言
 LUCI_CFG="feeds/luci/modules/luci-base/root/etc/config/luci"
 if [ -f "$LUCI_CFG" ]; then
@@ -28,4 +35,3 @@ if [ -f "$MK" ]; then
 fi
 
 echo "diy-part2 done"
-
