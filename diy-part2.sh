@@ -15,8 +15,13 @@ rm -rf feeds/packages/admin/bottom \
        feeds/packages/net/pdns-recursor \
        feeds/packages/utils/fish
 
-# 自动查找并解除 iStore 在新版固件下对旧版 opkg 的硬性依赖限制
-find feeds/istore -name "Makefile" -exec sed -i 's/+opkg//g; s/+luci-lib-ipkg//g' {} + 2>/dev/null || true
+# 彻底解除 iStore 在新版固件(apk架构)下的依赖限制
+find feeds/istore -name "Makefile" -exec sed -i \
+    -e 's/@!USE_APK//g' \
+    -e 's/+@PACKAGE_opkg//g' \
+    -e 's/+opkg//g' \
+    -e 's/+luci-lib-ipkg//g' \
+    {} + 2>/dev/null || true
 
 # 设置默认中文语言
 LUCI_CFG="feeds/luci/modules/luci-base/root/etc/config/luci"
