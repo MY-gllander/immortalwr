@@ -68,9 +68,10 @@ jobs:
           ./scripts/feeds update -a
 
       - name: Install feeds
-        run: |
+       run: |
           cd openwrt
           rm -rf feeds/packages/admin/bottom feeds/packages/lang/python/pymysql feeds/packages/lang/python/python-bcrypt feeds/packages/lang/python/python-cryptography feeds/packages/lang/python/python-maturin feeds/packages/lang/python/python-orjson feeds/packages/lang/python/python-rpds-py feeds/packages/lang/python/python-setuptools-rust feeds/packages/net/dufs feeds/packages/net/pdns-recursor feeds/packages/utils/fish
+          find feeds/istore -path "*/luci-app-store/Makefile" -exec sed -i 's/DEPENDS:=.*/DEPENDS:=+luci-compat +luci-base +taskd +luci-lib-taskd +luci-lib-xterm/g' {} +
           ./scripts/feeds install -a
       - name: Load custom configuration
         run: |
