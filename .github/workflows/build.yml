@@ -90,7 +90,8 @@ jobs:
           make defconfig
           sed -i 's/CONFIG_PACKAGE_glib2=y/# CONFIG_PACKAGE_glib2 is not set/g' .config
           missing=0
-          for pkg in luci luci-i18n-base-zh-cn luci-app-passwall luci-app-store luci-app-p910nd; do
+          for pkg in luci luci-i18n-base-zh-cn luci-app-passwall luci-app-ipsec-vpnd luci-app-p910nd; do
+
             if ! grep -q "^CONFIG_PACKAGE_${pkg}=y" .config; then
               echo "MISSING PACKAGE: $pkg"
               missing=1
