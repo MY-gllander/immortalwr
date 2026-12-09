@@ -72,10 +72,7 @@ jobs:
           cd openwrt
           rm -rf feeds/packages/admin/bottom feeds/packages/lang/python/pymysql feeds/packages/lang/python/python-bcrypt feeds/packages/lang/python/python-cryptography feeds/packages/lang/python/python-maturin feeds/packages/lang/python/python-orjson feeds/packages/lang/python/python-rpds-py feeds/packages/lang/python/python-setuptools-rust feeds/packages/net/dufs feeds/packages/net/pdns-recursor feeds/packages/utils/fish
           rm -rf feeds/packages/devel/gn feeds/passwall_packages/naiveproxy feeds/packages/libs/libcronet
-          rm -rf feeds/packages/net/sing-box feeds/packages/net/xray-core feeds/packages/net/hysteria
-          find feeds/istore -name "Makefile" -exec sed -i 's/+@PACKAGE_opkg//g; s/+opkg//g; s/+luci-lib-ipkg//g; s/@!USE_APK//g' {} +
-          ./scripts/feeds install -a -f
-
+          ./scripts/feeds install -a
 
       - name: Load custom configuration
         run: |
